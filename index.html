@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz San Valentín Daniela ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(to bottom, #ff4e8b, #ff99c8);
+    color:white;
+    overflow:hidden;
+}
+
+h1{
+    margin-top:60px;
+    font-size:38px;
+}
+
+p{
+    font-size:20px;
+    margin:20px;
+}
+
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    background:white;
+    color:#ff4e8b;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ffe6f0;
+}
+
+.corazon{
+    position:absolute;
+    font-size:25px;
+    animation: caer 6s linear infinite;
+}
+
+@keyframes caer{
+    0%{transform: translateY(-10%);}
+    100%{transform: translateY(110vh);}
+}
+</style>
+</head>
+
+<body onclick="activarMusica()">
+
+<h1>💘 Feliz Día de San Valentín Daniela 💘</h1>
+
+<p>
+Daniela, esta página tiene una canción especial solo para ti ❤️
+</p>
+
+<button onclick="mostrarMensaje()">Presiona aquí 💌</button>
+
+<audio id="musica" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function mostrarMensaje(){
+    alert("Daniela... eres mi lugar favorito en el mundo ❤️🌹");
+}
+
+function activarMusica(){
+    document.getElementById("musica").play();
+}
+
+// corazones
+for(let i=0; i<25; i++){
+    let corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "❤️";
+    corazon.style.left = Math.random()*100 + "vw";
+    corazon.style.animationDuration = (4 + Math.random()*4) + "s";
+    document.body.appendChild(corazon);
+}
+</script>
+
+</body>
+</html>
